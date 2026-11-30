@@ -76,8 +76,8 @@ test(
 	}
 );
 
-// FIXME: backend accepts a blank reason with 200 - `@Valid` is missing on `@RequestBody` in
-// MentorController#rejectMentor, so MentorRejectionRequest's @NotBlank never runs. Unskip once fixed.
+// FIXME: a blank reason currently returns 200; 400 is expected only if the reason is required.
+// Pending decision in https://github.com/Women-Coding-Community/wcc-backend/issues/833 - update or unskip then.
 test.skip(
 	"MENTOR-R05: Rejecting with a blank reason returns 400",
 	{ tag: "@regression" },
