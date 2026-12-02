@@ -1,5 +1,6 @@
 import { expect, test as setup } from "@playwright/test";
 import { ADMIN_REACHABILITY_TIMEOUT_MS } from "helpers/datafactory/constants/environment.data";
+import { formatAdminReachabilityError } from "helpers/environment/reachability.error";
 import { LoginPage } from "tests/admin/pages/login.page";
 
 setup("check admin frontend reachability", async ({ request, baseURL }) => {
@@ -12,8 +13,8 @@ setup("check admin frontend reachability", async ({ request, baseURL }) => {
 			maxRedirects: 0,
 			failOnStatusCode: false,
 		})
-		.catch(() => {
-			throw new Error("Admin frontend is unreachable at " + route + ". " + help);
+		.catch((error: unknown) => {
+			throw new Error(formatAdminReachabilityError(route, help, error));
 		});
 
 	expect(
