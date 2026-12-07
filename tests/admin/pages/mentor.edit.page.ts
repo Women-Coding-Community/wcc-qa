@@ -11,6 +11,7 @@ export class MentorEditPage extends BasePage {
 	readonly avatarImage: Locator;
 	readonly cityInput: Locator;
 	readonly mentorshipTypeCombobox: Locator;
+	readonly spokenLanguagesCombobox: Locator;
 
 	constructor(page: Page) {
 		super(page);
@@ -23,6 +24,7 @@ export class MentorEditPage extends BasePage {
 		this.avatarImage = page.locator(".MuiAvatar-root img");
 		this.cityInput = page.getByRole("textbox", { name: "City" });
 		this.mentorshipTypeCombobox = page.getByRole("combobox", { name: "Mentorship Type" });
+		this.spokenLanguagesCombobox = page.getByRole("combobox", { name: "Spoken Languages" });
 	}
 
 	async uploadProfilePicture(filePath: string): Promise<void> {
@@ -33,6 +35,14 @@ export class MentorEditPage extends BasePage {
 		const currentCity = await this.cityInput.inputValue();
 		if (!currentCity) {
 			await this.cityInput.fill("London");
+		}
+		const languageChips = await this.page
+			.locator(".MuiFormControl-root:has(label:has-text('Spoken Languages')) .MuiChip-root")
+			.count();
+		if (languageChips === 0) {
+			await this.spokenLanguagesCombobox.click();
+			await this.page.getByRole("option", { name: "English", exact: true }).click();
+			await this.page.keyboard.press("Escape");
 		}
 		const hasType = await this.page
 			.locator(".MuiChip-label:has-text('Long Term'), .MuiChip-label:has-text('Ad Hoc')")
