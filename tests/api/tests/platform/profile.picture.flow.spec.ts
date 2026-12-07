@@ -37,6 +37,7 @@ test.describe("Mentor — Profile Picture Upload and Management Flow", () => {
 
 	test("Mentor profile picture can be uploaded, fetched, replaced without deletion error, and deleted", async ({
 		adminApi,
+		request,
 	}) => {
 		let firstDriveLink: string;
 		let secondDriveLink: string;
@@ -79,6 +80,9 @@ test.describe("Mentor — Profile Picture Upload and Management Flow", () => {
 			expect(picture.resource.driveFileLink).toContain("drive.google.com");
 			secondDriveLink = picture.resource.driveFileLink;
 			expect(secondDriveLink).not.toBe(firstDriveLink);
+
+			const oldFileResponse = await request.get(firstDriveLink);
+			expect(oldFileResponse.status()).toBe(404);
 		});
 
 		await test.step("PIC-04: Delete profile picture removes file and returns 204", async () => {
