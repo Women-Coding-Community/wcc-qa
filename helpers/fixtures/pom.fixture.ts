@@ -16,8 +16,8 @@ export const test = base.extend<POMFixtures>({
 	loginPage: async ({ page }, use) => {
 		await use(new LoginPage(page));
 	},
-	roleSessionHelper: async ({ browser }, use) => {
-		const helper = new RoleSessionHelper(browser);
+	roleSessionHelper: async ({ browser, baseURL }, use) => {
+		const helper = new RoleSessionHelper(browser, { baseURL });
 
 		try {
 			await use(helper);

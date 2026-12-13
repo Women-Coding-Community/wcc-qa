@@ -12,17 +12,28 @@ test.describe("Dashboard Page Test", () => {
 		await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
 	});
 
-	test("opens two users in separate saved sessions", async ({ roleSessionHelper, baseURL }) => {
+	test("opens two users in separate saved sessions", async ({ roleSessionHelper }) => {
 		const mentorPage = await roleSessionHelper.open(Role.MENTOR);
 		const adminPage = await roleSessionHelper.open(Role.ADMIN);
 
-		await Promise.all([
-			mentorPage.goto(new URL("/admin", baseURL).toString()),
-			adminPage.goto(new URL("/admin", baseURL).toString()),
-		]);
+		await Promise.all([mentorPage.goto("/admin"), adminPage.goto("/admin")]);
 
-		await expect(mentorPage.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+		// Verify mentor navigation
+		await expect(mentorPage.getByRole("link", { name: "My Profile" })).toBeVisible();
 
-		await expect(adminPage.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+		// Verify admin navigation
+		await expect(adminPage.getByRole("link", { name: "Users" })).toBeVisible();
+
+		// Navigate mentor to their profile
+		await mentorPage.getByRole("link", { name: "My Profile" }).click();
+
+		await expect(mentorPage).toHaveURL(/\/admin\/mentor\/profile/);
+
+		await expect(mentorPage.locator('input[name="email"]')).toHaveValue(USERS[Role.MENTOR].email);
+
+		// Confirm admin session remains independent
+		await expect(adminPage).toHaveURL(/\/admin$/);
+
+		await expect(adminPage.getByRole("link", { name: "Users" })).toBeVisible();
 	});
 });
