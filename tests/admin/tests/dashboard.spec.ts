@@ -11,4 +11,18 @@ test.describe("Dashboard Page Test", () => {
 		await expect(page).toHaveURL(/\/admin$/);
 		await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
 	});
+
+	test("opens two users in separate saved sessions", async ({ roleSessionHelper, baseURL }) => {
+		const mentorPage = await roleSessionHelper.open(Role.MENTOR);
+		const adminPage = await roleSessionHelper.open(Role.ADMIN);
+
+		await Promise.all([
+			mentorPage.goto(new URL("/admin", baseURL).toString()),
+			adminPage.goto(new URL("/admin", baseURL).toString()),
+		]);
+
+		await expect(mentorPage.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+
+		await expect(adminPage.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+	});
 });
