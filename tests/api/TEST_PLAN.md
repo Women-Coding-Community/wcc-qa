@@ -77,12 +77,14 @@ The reason is not echoed in the response (it goes into the rejection email).
 
 **File:** `tests/api/tests/platform/mentor.update.flow.spec.ts`
 
-Every mentor in this file is registered with a `calendlyLink`, so U02 has a member-level field to preserve.
+Every mentor in this file is registered with a `calendlyLink`, so U02 can re-send it and check it is saved (re-registering saves the new form as sent, [wcc-backend#572][572]).
 
-| ID         | Title                                                                                   | Endpoint                                         | Expected Result                                         |
-| ---------- | --------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------- |
-| MENTOR-U01 | Updating a mentor persists the changed fields                                           | `PUT /api/platform/v1/mentors/{id}`              | 200, `bio` changed; `getById` returns the updated `bio` |
-| MENTOR-U02 | Re-registering an existing email keeps member-level fields and applies the changed ones | `POST /api/platform/v1/mentors` (existing email) | 201, same `id`, `bio` changed, `calendlyLink` kept      |
+| ID         | Title                                                                                 | Endpoint                                         | Expected Result                                         |
+| ---------- | ------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------- |
+| MENTOR-U01 | Updating a mentor persists the changed fields                                         | `PUT /api/platform/v1/mentors/{id}`              | 200, `bio` changed; `getById` returns the updated `bio` |
+| MENTOR-U02 | Re-registering an existing email updates the same mentor with the re-submitted fields | `POST /api/platform/v1/mentors` (existing email) | 201, same `id`, `bio` changed, `calendlyLink` saved     |
+
+[572]: https://github.com/Women-Coding-Community/wcc-backend/issues/572
 
 ---
 

@@ -36,7 +36,7 @@ test(
 );
 
 test(
-	"MENTOR-U02: Re-registering an existing email keeps member-level fields and applies the changed ones",
+	"MENTOR-U02: Re-registering an existing email updates the same mentor with the re-submitted fields",
 	{ tag: "@regression" },
 	async ({ authApi, mentorshipAdminApi }) => {
 		expect(original!.calendlyLink).toBeDefined();
