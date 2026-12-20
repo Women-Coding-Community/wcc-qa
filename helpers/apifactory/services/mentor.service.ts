@@ -32,9 +32,13 @@ export class MentorService {
 		return response;
 	}
 
-	/** Re-register an existing email with fresh data and no member-level fields */
-	async reRegister(email: string, ensureSuccess = false): Promise<TypedAPIResponse<MentorResponse>> {
-		const payload = { ...buildMentorPayload(), email };
+	/** Re-register an existing email with fresh data, re-sending its calendlyLink (a member-level field) */
+	async reRegister(
+		email: string,
+		calendlyLink: string,
+		ensureSuccess = false
+	): Promise<TypedAPIResponse<MentorResponse>> {
+		const payload = { ...buildMentorPayload(), email, calendlyLink };
 		const response = await this.client.register(payload);
 		if (ensureSuccess) assertSuccess(response);
 		return response;
